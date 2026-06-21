@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - main
+      - master
+  workflow_dispatch:
 
 concurrency:
   group: gh-pages-${{ github.repository }}
