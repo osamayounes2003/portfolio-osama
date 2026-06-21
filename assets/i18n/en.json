@@ -1,0 +1,136 @@
+{
+  "NAV": {
+    "HOME": "Home",
+    "PROJECTS": "Projects",
+    "SHOWCASE": "UI Showcase",
+    "ABOUT": "About",
+    "CONTACT": "Contact"
+  },
+  "HEADER": {
+    "NAME": "Osama Al-younes",
+    "BADGE": "Flutter Developer",
+    "PROJECTS_COUNT": "Projects",
+    "MENU": "Toggle menu"
+  },
+  "FOOTER": {
+    "NAME": "Osama Al-younes",
+    "TAGLINE": "I help businesses launch reliable Flutter apps — see my work, then let's talk about yours.",
+    "LINKS": "Quick Links",
+    "SOCIAL": "Connect",
+    "COPYRIGHT": "Osama Al-younes. All rights reserved."
+  },
+  "HOME": {
+    "BADGE": "Software Engineer · Flutter Developer",
+    "GREETING": "Hi, I'm",
+    "NAME": "Osama Al-younes",
+    "SUBTITLE": "I build cross-platform mobile apps that win client trust — clean UI, solid architecture, and projects you can see before you hire me.",
+    "CTA_PROJECTS": "See My Work",
+    "CTA_CONTACT": "Start a Project",
+    "TRUST_TITLE": "Why work with me?",
+    "TRUST_1": "Real shipped projects with full UI previews",
+    "TRUST_2": "Clean Architecture, GetX/Bloc, Firebase & REST APIs",
+    "TRUST_3": "Freelancer since 2024 — direct communication, fast delivery",
+    "STATS": {
+      "PROJECTS": "Projects",
+      "EXPERIENCE": "Years Exp.",
+      "LOCATION": "Based in",
+      "FOCUS": "Specialization"
+    },
+    "FEATURED_TITLE": "Featured Work",
+    "FEATURED_SUBTITLE": "Explore apps I've built — tap any project for full screens and details",
+    "VIEW_DETAILS": "View Project",
+    "VIEW_UI": "UI Gallery",
+    "ALL_PROJECTS": "All Projects",
+    "CTA_TITLE": "Ready to build your app?",
+    "CTA_TEXT": "Tell me about your idea — I'll reply with a clear plan and timeline."
+  },
+  "PROJECTS": {
+    "TITLE": "My Projects",
+    "SUBTITLE": "Browse apps I've delivered — filter by tech or search by name",
+    "SEARCH": "Search",
+    "SEARCH_PLACEHOLDER": "Search by name, description, or technology...",
+    "FEATURED": "Featured",
+    "NO_RESULTS": "No projects match your filters.",
+    "FILTER": {
+      "LANGUAGE": "Language",
+      "STATUS": "Status",
+      "ALL": "All",
+      "ALL_STATUS": "All Statuses",
+      "COMPLETED": "Completed",
+      "IN_PROGRESS": "In Progress"
+    }
+  },
+  "PROJECT_DETAIL": {
+    "BACK": "Back to Projects",
+    "TECH": "Technologies Used",
+    "INFO": "Project Info",
+    "STARS": "Stars",
+    "FORKS": "Forks",
+    "UPDATED": "Last Updated",
+    "GITHUB": "View on GitHub",
+    "LIVE": "Live Preview",
+    "VIDEO": "Demo Video",
+    "NOT_FOUND": "Project not found."
+  },
+  "SHOWCASE": {
+    "TITLE": "UI Showcase",
+    "SUBTITLE": "Browse every screen — mobile mockup or full-width web previews",
+    "ALL": "All Screens",
+    "HINT": "Tap the preview to zoom. Filter by section. Responsive on all devices."
+  },
+  "ABOUT": {
+    "TITLE": "About Me",
+    "BIO_1": "I'm Osama Al-younes, a Software Engineer and Flutter Developer based in Damascus, Syria. I focus on apps that look professional and scale with your business.",
+    "BIO_2": "I work with Flutter, GetX, Bloc, Clean Architecture, Dio/Retrofit, and Firebase — from real-estate platforms to job boards and municipal systems.",
+    "BIO_3": "As a freelancer since June 2024, I partner directly with clients: clear updates, maintainable code, and UIs you can trust.",
+    "SKILLS": "Technical Skills",
+    "EXPERIENCE": "Professional Experience",
+    "LOCATION": "Damascus, Syria"
+  },
+  "CONTACT": {
+    "TITLE": "Let's Talk",
+    "SUBTITLE": "Describe your project — I'll get back to you by email or WhatsApp.",
+    "NAME": "Your Name",
+    "EMAIL": "Email Address",
+    "SUBJECT": "Subject",
+    "MESSAGE": "Message",
+    "SEND": "Send Message",
+    "SENDING": "Sending...",
+    "SUCCESS": "Message sent! I'll reply soon.",
+    "ERROR": "Couldn't send — please email or WhatsApp me directly.",
+    "SOCIAL": "Direct contact",
+    "PHONE": "Phone / WhatsApp",
+    "WHATSAPP": "Chat on WhatsApp",
+    "ERRORS": {
+      "REQUIRED": "This field is required.",
+      "EMAIL": "Please enter a valid email address.",
+      "MESSAGE": "Message must be at least 10 characters."
+    }
+  },
+  "SEO": {
+    "HOME": {
+      "TITLE": "Osama Al-younes | Flutter Developer for Hire",
+      "DESCRIPTION": "Hire Osama Al-younes — Flutter developer in Damascus. Real projects, UI previews, and cross-platform apps for your business."
+    },
+    "PROJECTS": {
+      "TITLE": "Projects | Osama Al-younes",
+      "DESCRIPTION": "Flutter apps by Osama Al-younes — real estate, jobs, restaurant web, and more."
+    },
+    "PROJECT_DETAIL": {
+      "TITLE": "Project Details | Osama Al-younes",
+      "DESCRIPTION": "Screens, tech stack, and links for a Flutter project by Osama Al-younes."
+    },
+    "SHOWCASE": {
+      "TITLE": "UI Showcase | Osama Al-younes",
+      "DESCRIPTION": "Interactive UI gallery — mobile and web app screens by Osama Al-younes."
+    },
+    "ABOUT": {
+      "TITLE": "About | Osama Al-younes",
+      "DESCRIPTION": "Osama Al-younes — Software Engineer, Flutter freelancer, Damascus Syria."
+    },
+    "CONTACT": {
+      "TITLE": "Contact | Osama Al-younes",
+      "DESCRIPTION": "Contact Osama Al-younes for Flutter development — email, WhatsApp +963 991090852."
+    }
+  }
+}
