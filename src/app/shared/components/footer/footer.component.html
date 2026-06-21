@@ -1,0 +1,33 @@
+<footer class="border-t border-[var(--color-border)] bg-[var(--color-bg-secondary)]">
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:py-12 md:px-8">
+    <div class="grid gap-8 sm:grid-cols-2 md:grid-cols-3">
+      <div class="sm:col-span-2 md:col-span-1">
+        <h3 class="mb-3 text-lg font-bold">{{ 'FOOTER.NAME' | translate }}</h3>
+        <p class="text-sm text-[var(--color-text-muted)]">{{ 'FOOTER.TAGLINE' | translate }}</p>
+      </div>
+
+      <div>
+        <h4 class="mb-3 font-semibold">{{ 'FOOTER.LINKS' | translate }}</h4>
+        <nav class="flex flex-col gap-2 text-sm text-[var(--color-text-muted)]">
+          <a routerLink="/projects" class="hover:text-primary">{{ 'NAV.PROJECTS' | translate }}</a>
+          <a routerLink="/about" class="hover:text-primary">{{ 'NAV.ABOUT' | translate }}</a>
+          <a routerLink="/contact" class="hover:text-primary">{{ 'NAV.CONTACT' | translate }}</a>
+        </nav>
+      </div>
+
+      <div>
+        <h4 class="mb-3 font-semibold">{{ 'FOOTER.SOCIAL' | translate }}</h4>
+        <div class="flex flex-col gap-2 text-sm">
+          <a [href]="social.whatsapp" target="_blank" rel="noopener" class="social-link">WhatsApp</a>
+          <a [href]="social.github" target="_blank" rel="noopener" class="social-link">GitHub</a>
+          <a [href]="social.linkedin" target="_blank" rel="noopener" class="social-link">LinkedIn</a>
+          <a [href]="'mailto:' + social.email" class="social-link">{{ social.email }}</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-8 border-t border-[var(--color-border)] pt-6 text-center text-xs text-[var(--color-text-muted)] sm:text-sm">
+      &copy; {{ year }} {{ 'FOOTER.COPYRIGHT' | translate }}
+    </div>
+  </div>
+</footer>

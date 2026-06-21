@@ -1,0 +1,87 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: gh-pages-${{ github.repository }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Detect project configuration
+        id: config
+        shell: bash
+        run: |
+          ANGULAR_VERSION=$(node -p "require('./package.json').dependencies['@angular/core']")
+          PROJECT_NAME=$(node -p "Object.keys(require('./angular.json').projects)[0]")
+          PACKAGE_NAME=$(node -p "require('./package.json').name")
+          HAS_SSR_PACKAGE=$(node -pe "!!require('./package.json').dependencies['@angular/ssr']")
+          HAS_SSR_BUILD=$(node -pe "JSON.stringify(require('./angular.json')).includes('\"ssr\"') || JSON.stringify(require('./angular.json')).includes('\"server\"')")
+          HAS_SERVER_ENTRY=$([ -f "src/main.server.ts" ] && echo true || echo false)
+
+          if [ "$HAS_SSR_BUILD" = "true" ] || { [ "$HAS_SSR_PACKAGE" = "true" ] && [ "$HAS_SERVER_ENTRY" = "true" ]; }; then
+            SSR_STATUS="installed (browser folder used if present)"
+          else
+            SSR_STATUS="not configured"
+          fi
+
+          echo "angular_version=${ANGULAR_VERSION}" >> "$GITHUB_OUTPUT"
+          echo "project_name=${PROJECT_NAME}" >> "$GITHUB_OUTPUT"
+          echo "package_name=${PACKAGE_NAME}" >> "$GITHUB_OUTPUT"
+          echo "ssr_status=${SSR_STATUS}" >> "$GITHUB_OUTPUT"
+
+          echo "Detected Angular version: ${ANGULAR_VERSION}"
+          echo "Detected Angular project: ${PROJECT_NAME}"
+          echo "Detected package name: ${PACKAGE_NAME}"
+          echo "SSR status: ${SSR_STATUS}"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build (production)
+        run: npm run build -- --configuration=production --base-href=/${{ github.event.repository.name }}/
+
+      - name: Prepare GitHub Pages artifact
+        id: publish
+        shell: bash
+        run: |
+          PROJECT="${{ steps.config.outputs.project_name }}"
+          node scripts/ghpages-prepare.mjs
+
+          if [ -f "dist/${PROJECT}/browser/index.html" ]; then
+            PUBLISH_DIR="dist/${PROJECT}/browser"
+          elif [ -f "dist/${PROJECT}/index.html" ]; then
+            PUBLISH_DIR="dist/${PROJECT}"
+          else
+            echo "ERROR: index.html not found after prepare step"
+            exit 1
+          fi
+
+          echo "dir=${PUBLISH_DIR}" >> "$GITHUB_OUTPUT"
+          echo "Publishing from: ${PUBLISH_DIR}"
+
+      - name: Deploy to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ${{ steps.publish.outputs.dir }}
+          publish_branch: gh-pages
+          enable_jekyll: false
+          commit_message: 'deploy: ${{ github.event.repository.name }}@${{ github.sha }}'

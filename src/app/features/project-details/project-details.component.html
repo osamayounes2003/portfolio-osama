@@ -1,0 +1,138 @@
+<section class="mx-auto max-w-7xl px-4 pb-20 pt-28 md:px-8">
+  @if (project$ | async; as project) {
+    <a routerLink="/projects" class="mb-6 inline-flex items-center gap-2 text-sm text-primary hover:underline">
+      ← {{ 'PROJECT_DETAIL.BACK' | translate }}
+    </a>
+
+    <div appScrollReveal class="mb-8">
+      <div class="mb-4 flex flex-wrap items-center gap-3">
+        @if (project.featured) {
+          <span class="rounded-full bg-secondary px-3 py-1 text-xs font-bold text-white">
+            {{ 'PROJECTS.FEATURED' | translate }}
+          </span>
+        }
+        <span class="rounded-lg bg-primary/10 px-3 py-1 text-sm font-semibold text-primary">
+          {{ project.language }}
+        </span>
+        <span class="rounded-lg bg-[var(--color-bg)] px-3 py-1 text-sm text-[var(--color-text-muted)]">
+          {{ 'PROJECTS.FILTER.' + (project.status === 'completed' ? 'COMPLETED' : 'IN_PROGRESS') | translate }}
+        </span>
+      </div>
+
+      <h1 class="section-title mb-4">{{ project.name }}</h1>
+      <p class="max-w-3xl text-lg text-[var(--color-text-muted)]">{{ project.description }}</p>
+    </div>
+
+    @if (project.screenshots.length) {
+      <div appScrollReveal [delay]="0.1" class="carousel mb-10 overflow-hidden rounded-2xl border border-[var(--color-border)] sm:rounded-3xl">
+        <div
+          class="relative bg-gradient-to-br from-primary/10 to-secondary/10"
+          [class.aspect-[9/16]]="project.displayType !== 'web'"
+          [class.max-h-[70vh]]="project.displayType !== 'web'"
+          [class.aspect-video]="project.displayType === 'web'"
+        >
+          <img
+            [src]="project.screenshots[activeSlide()].url"
+            [alt]="project.screenshots[activeSlide()].alt"
+            class="h-full w-full object-contain object-top"
+            onerror="this.src='assets/images/placeholder-screen.svg'"
+          />
+          @if (project.screenshots.length > 1) {
+            <button class="carousel-btn start-4" (click)="prevSlide(project)">‹</button>
+            <button class="carousel-btn end-4" (click)="nextSlide(project)">›</button>
+          }
+        </div>
+        @if (project.screenshots.length > 1) {
+          <div class="flex gap-2 overflow-x-auto p-4">
+            @for (shot of project.screenshots; track shot.url; let i = $index) {
+              <button
+                class="carousel-thumb"
+                [class.active]="activeSlide() === i"
+                (click)="goToSlide(i)"
+              >
+                <img [src]="shot.url" [alt]="shot.alt" onerror="this.src='assets/images/placeholder-screen.svg'" />
+              </button>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    @if (project.videoUrl) {
+      <div appScrollReveal [delay]="0.15" class="mb-10">
+        <h2 class="mb-4 text-xl font-bold">{{ 'PROJECT_DETAIL.VIDEO' | translate }}</h2>
+        <div class="aspect-video overflow-hidden rounded-2xl">
+          <iframe
+            [src]="project.videoUrl"
+            class="h-full w-full"
+            frameborder="0"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    }
+
+    <div appScrollReveal [delay]="0.2" class="grid gap-8 lg:grid-cols-3">
+      <div class="lg:col-span-2">
+        <h2 class="mb-4 text-xl font-bold">{{ 'PROJECT_DETAIL.TECH' | translate }}</h2>
+        <div class="flex flex-wrap gap-2">
+          @for (tech of project.technologies; track tech) {
+            <span class="tech-tag">{{ tech }}</span>
+          }
+        </div>
+      </div>
+
+      <div class="info-panel rounded-2xl border border-[var(--color-border)] bg-[var(--color-glass)] p-6 backdrop-blur-glass">
+        <h3 class="mb-4 font-bold">{{ 'PROJECT_DETAIL.INFO' | translate }}</h3>
+        <dl class="space-y-3 text-sm">
+          @if (project.stars !== undefined) {
+            <div class="flex justify-between">
+              <dt class="text-[var(--color-text-muted)]">{{ 'PROJECT_DETAIL.STARS' | translate }}</dt>
+              <dd class="font-semibold">⭐ {{ project.stars }}</dd>
+            </div>
+          }
+          @if (project.forks !== undefined) {
+            <div class="flex justify-between">
+              <dt class="text-[var(--color-text-muted)]">{{ 'PROJECT_DETAIL.FORKS' | translate }}</dt>
+              <dd class="font-semibold">🔀 {{ project.forks }}</dd>
+            </div>
+          }
+          @if (project.updatedAt) {
+            <div class="flex justify-between">
+              <dt class="text-[var(--color-text-muted)]">{{ 'PROJECT_DETAIL.UPDATED' | translate }}</dt>
+              <dd class="font-semibold">{{ project.updatedAt | date: 'mediumDate' }}</dd>
+            </div>
+          }
+        </dl>
+
+        <div class="mt-6 flex flex-col gap-3">
+          @if (project.githubUrl) {
+            <a [href]="project.githubUrl" target="_blank" rel="noopener" class="btn-primary text-center">
+              {{ 'PROJECT_DETAIL.GITHUB' | translate }}
+            </a>
+          }
+          @if (project.liveUrl) {
+            <a [href]="project.liveUrl" target="_blank" rel="noopener" class="btn-secondary text-center">
+              {{ 'PROJECT_DETAIL.LIVE' | translate }}
+            </a>
+          }
+          @if (project.figmaUrl) {
+            <a [href]="project.figmaUrl" target="_blank" rel="noopener" class="btn-secondary text-center">
+              Figma Design
+            </a>
+          }
+          @if (project.featured && project.screenshots.length) {
+            <a [routerLink]="['/ui-showcase']" [queryParams]="{ project: project.id }" class="btn-secondary text-center">
+              {{ 'HOME.VIEW_UI' | translate }}
+            </a>
+          }
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="py-20 text-center">
+      <p class="text-[var(--color-text-muted)]">{{ 'PROJECT_DETAIL.NOT_FOUND' | translate }}</p>
+      <a routerLink="/projects" class="btn-primary mt-4 inline-block">{{ 'PROJECT_DETAIL.BACK' | translate }}</a>
+    </div>
+  }
+</section>

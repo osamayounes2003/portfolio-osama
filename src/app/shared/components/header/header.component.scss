@@ -1,0 +1,33 @@
+:host {
+  display: block;
+}
+
+header {
+  background: var(--header-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+
+  &.scrolled {
+    border-bottom-color: var(--color-border);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  }
+}
+
+.badge-flutter {
+  animation: badgePulse 2s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(108, 99, 255, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(108, 99, 255, 0);
+  }
+}
+
+.mobile-menu {
+  background: var(--header-bg);
+  backdrop-filter: blur(12px);
+}

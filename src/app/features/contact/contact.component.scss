@@ -1,0 +1,23 @@
+.form-label {
+  @apply mb-2 block text-sm font-medium;
+}
+
+.form-input {
+  @apply w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] px-4 py-3 text-sm outline-none transition-colors focus:border-primary;
+}
+
+.form-error {
+  @apply mt-1 text-xs text-secondary;
+}
+
+.social-card {
+  @apply flex items-center gap-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-glass)] p-4 backdrop-blur-glass transition-all hover:border-primary/30 hover:shadow-lg;
+}
+
+.social-whatsapp:hover {
+  @apply border-green-500/40;
+}
+
+.contact-form {
+  @apply rounded-2xl border border-[var(--color-border)] bg-[var(--color-glass)] p-6 backdrop-blur-glass md:p-8;
+}

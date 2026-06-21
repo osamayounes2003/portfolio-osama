@@ -1,0 +1,64 @@
+<section class="mx-auto max-w-7xl px-4 pb-20 pt-28 md:px-8">
+  <div appScrollReveal class="mb-10">
+    <h1 class="section-title mb-3">{{ 'PROJECTS.TITLE' | translate }}</h1>
+    <p class="text-[var(--color-text-muted)]">{{ 'PROJECTS.SUBTITLE' | translate }}</p>
+  </div>
+
+  <div appScrollReveal [delay]="0.1" class="filters mb-8 grid gap-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-glass)] p-6 backdrop-blur-glass md:grid-cols-4">
+    <div class="md:col-span-2">
+      <label class="mb-2 block text-sm font-medium">{{ 'PROJECTS.SEARCH' | translate }}</label>
+      <input
+        type="search"
+        [(ngModel)]="searchQuery"
+        (ngModelChange)="applyFilters()"
+        [placeholder]="'PROJECTS.SEARCH_PLACEHOLDER' | translate"
+        class="filter-input"
+      />
+    </div>
+    <div>
+      <label class="mb-2 block text-sm font-medium">{{ 'PROJECTS.FILTER.LANGUAGE' | translate }}</label>
+      <select [(ngModel)]="selectedLanguage" (ngModelChange)="applyFilters()" class="filter-input">
+        <option value="all">{{ 'PROJECTS.FILTER.ALL' | translate }}</option>
+        @if (languages$ | async; as langs) {
+          @for (lang of langs; track lang) {
+            <option [value]="lang">{{ lang }}</option>
+          }
+        }
+      </select>
+    </div>
+    <div>
+      <label class="mb-2 block text-sm font-medium">{{ 'PROJECTS.FILTER.STATUS' | translate }}</label>
+      <select [(ngModel)]="selectedStatus" (ngModelChange)="applyFilters()" class="filter-input">
+        @for (opt of statusOptions; track opt.value) {
+          <option [value]="opt.value">{{ opt.label | translate }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  @if (loading$ | async) {
+    <div class="flex justify-center py-20">
+      <div class="h-10 w-10 animate-spin rounded-full border-4 border-primary border-t-transparent"></div>
+    </div>
+  } @else {
+    <div
+      class="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+      infiniteScroll
+      [infiniteScrollDistance]="2"
+      [infiniteScrollThrottle]="300"
+      (scrolled)="onScroll()"
+    >
+      @if (projects$ | async; as projects) {
+        @for (project of projects.slice(0, displayedCount()); track project.id) {
+          <div appScrollReveal [delay]="$index * 0.05">
+            <app-project-card [project]="project" />
+          </div>
+        } @empty {
+          <p class="col-span-full py-20 text-center text-[var(--color-text-muted)]">
+            {{ 'PROJECTS.NO_RESULTS' | translate }}
+          </p>
+        }
+      }
+    </div>
+  }
+</section>

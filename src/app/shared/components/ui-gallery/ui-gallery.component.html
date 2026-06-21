@@ -1,0 +1,90 @@
+<div class="gallery">
+  <div class="mb-4 flex flex-wrap gap-2 sm:mb-6">
+    <button class="group-btn" [class.active]="activeGroup() === 'all'" (click)="setGroup('all')">
+      {{ 'SHOWCASE.ALL' | translate }}
+    </button>
+    @for (group of groups; track group.id) {
+      <button class="group-btn" [class.active]="activeGroup() === group.id" (click)="setGroup(group.id)">
+        {{ getGroupLabel(group.id) }}
+      </button>
+    }
+  </div>
+
+  <div class="grid gap-6 lg:grid-cols-2 lg:gap-8">
+    <div class="preview-wrap flex justify-center">
+      @if (displayType() === 'web') {
+        <div class="browser-mockup w-full max-w-2xl">
+          <div class="browser-bar">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="browser-screen">
+            @if (filteredScreenshots[selectedIndex()]; as shot) {
+              <img
+                [src]="shot.url"
+                [alt]="shot.alt"
+                (click)="openZoom()"
+                class="cursor-zoom-in"
+                loading="lazy"
+                onerror="this.src='assets/images/placeholder-screen.svg'"
+              />
+            }
+          </div>
+        </div>
+      } @else {
+        <div class="phone-mockup">
+          <div class="screen">
+            @if (filteredScreenshots[selectedIndex()]; as shot) {
+              <img
+                [src]="shot.url"
+                [alt]="shot.alt"
+                (click)="openZoom()"
+                class="cursor-zoom-in"
+                loading="lazy"
+                onerror="this.src='assets/images/placeholder-screen.svg'"
+              />
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="min-w-0">
+      <div class="mb-3 flex items-center justify-between gap-2 sm:mb-4">
+        <h3 class="truncate text-base font-bold sm:text-lg">
+          @if (filteredScreenshots[selectedIndex()]; as shot) {
+            {{ shot.alt }}
+          }
+        </h3>
+        <div class="flex shrink-0 gap-2">
+          <button class="nav-btn" (click)="prev()" aria-label="Previous">‹</button>
+          <button class="nav-btn" (click)="next()" aria-label="Next">›</button>
+        </div>
+      </div>
+
+      <p class="mb-3 text-xs text-[var(--color-text-muted)] sm:hidden">
+        {{ selectedIndex() + 1 }} / {{ filteredScreenshots.length }}
+      </p>
+
+      <div class="thumb-grid">
+        @for (shot of filteredScreenshots; track shot.url; let i = $index) {
+          <button class="thumb" [class.active]="selectedIndex() === i" [class.thumb-web]="displayType() === 'web'" (click)="selectScreenshot(i)">
+            <img [src]="shot.url" [alt]="shot.alt" loading="lazy" onerror="this.src='assets/images/placeholder-screen.svg'" />
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+</div>
+
+@if (zoomOpen()) {
+  <div class="zoom-overlay" (click)="closeZoom()">
+    <div class="zoom-content" (click)="$event.stopPropagation()">
+      <button class="zoom-close" (click)="closeZoom()" aria-label="Close">✕</button>
+      <ngx-pan-zoom [zoomLevels]="10" [freeMouseWheel]="true">
+        @if (filteredScreenshots[selectedIndex()]; as shot) {
+          <img [src]="shot.url" [alt]="shot.alt" class="zoom-image" [class.zoom-image-web]="displayType() === 'web'" />
+        }
+      </ngx-pan-zoom>
+    </div>
+  </div>
+}

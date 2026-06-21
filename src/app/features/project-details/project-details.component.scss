@@ -1,0 +1,19 @@
+.carousel-btn {
+  @apply absolute top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-2xl text-white transition-colors hover:bg-primary;
+}
+
+.carousel-thumb {
+  @apply h-16 w-24 shrink-0 overflow-hidden rounded-lg border-2 border-transparent opacity-60 transition-all;
+
+  &.active {
+    @apply border-primary opacity-100;
+  }
+
+  img {
+    @apply h-full w-full object-cover;
+  }
+}
+
+.tech-tag {
+  @apply rounded-lg bg-primary/10 px-4 py-2 text-sm font-semibold text-primary;
+}

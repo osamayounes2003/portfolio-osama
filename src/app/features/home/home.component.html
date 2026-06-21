@@ -1,0 +1,143 @@
+<section class="hero gradient-bg relative min-h-[90vh] overflow-hidden pt-24 sm:min-h-screen">
+  <div class="absolute inset-0 opacity-30">
+    <div class="absolute start-1/4 top-1/4 h-48 w-48 rounded-full bg-primary/30 blur-3xl sm:h-72 sm:w-72"></div>
+    <div class="absolute end-1/4 bottom-1/4 h-56 w-56 rounded-full bg-secondary/20 blur-3xl sm:h-96 sm:w-96"></div>
+  </div>
+
+  <div class="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 md:px-8 lg:grid-cols-2 lg:gap-16 lg:py-24">
+    <div class="order-2 text-center lg:order-1 lg:text-start">
+      <div appScrollReveal class="mb-4">
+        <span class="badge-flutter inline-block rounded-full bg-primary/10 px-4 py-2 text-xs font-semibold text-primary sm:text-sm">
+          {{ 'HOME.BADGE' | translate }}
+        </span>
+      </div>
+
+      <h1 appScrollReveal [delay]="0.1" class="mb-4 text-3xl font-bold leading-tight sm:text-4xl md:text-5xl lg:text-6xl">
+        {{ 'HOME.GREETING' | translate }}
+        <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+          {{ 'HOME.NAME' | translate }}
+        </span>
+      </h1>
+
+      <p appScrollReveal [delay]="0.2" class="mb-6 text-base text-[var(--color-text-muted)] sm:text-lg md:max-w-xl">
+        {{ 'HOME.SUBTITLE' | translate }}
+      </p>
+
+      <div appScrollReveal [delay]="0.3" class="flex flex-wrap justify-center gap-3 lg:justify-start">
+        <a routerLink="/projects" class="btn-primary text-sm sm:text-base">{{ 'HOME.CTA_PROJECTS' | translate }}</a>
+        <a routerLink="/contact" class="btn-secondary text-sm sm:text-base">{{ 'HOME.CTA_CONTACT' | translate }}</a>
+      </div>
+    </div>
+
+    <div appScrollReveal [delay]="0.15" class="order-1 flex justify-center lg:order-2">
+      <div class="profile-hero relative">
+        <div class="profile-ring"></div>
+        <img
+          src="assets/images/profile/avatar.png"
+          alt="Osama Al-younes"
+          class="profile-photo"
+          width="320"
+          height="320"
+        />
+        <span class="badge-flutter profile-badge">{{ 'HOME.BADGE' | translate }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-4 py-12 md:px-8">
+  <div appScrollReveal class="trust-section rounded-3xl border border-[var(--color-border)] p-6 sm:p-8">
+    <h2 class="mb-6 text-center text-xl font-bold sm:text-2xl">{{ 'HOME.TRUST_TITLE' | translate }}</h2>
+    <div class="grid gap-4 sm:grid-cols-3">
+      <div class="trust-item"><span>✓</span><p>{{ 'HOME.TRUST_1' | translate }}</p></div>
+      <div class="trust-item"><span>✓</span><p>{{ 'HOME.TRUST_2' | translate }}</p></div>
+      <div class="trust-item"><span>✓</span><p>{{ 'HOME.TRUST_3' | translate }}</p></div>
+    </div>
+  </div>
+</section>
+
+@if (stats$ | async; as stats) {
+  <section class="mx-auto max-w-7xl px-4 py-8 md:px-8">
+    <div appScrollReveal class="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+      <div class="stat-card">
+        <span class="stat-value">{{ stats.totalProjects }}+</span>
+        <span class="stat-label">{{ 'HOME.STATS.PROJECTS' | translate }}</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">2+</span>
+        <span class="stat-label">{{ 'HOME.STATS.EXPERIENCE' | translate }}</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value text-lg sm:text-2xl md:text-3xl">Damascus</span>
+        <span class="stat-label">{{ 'HOME.STATS.LOCATION' | translate }}</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value text-lg sm:text-2xl md:text-3xl">Flutter</span>
+        <span class="stat-label">{{ 'HOME.STATS.FOCUS' | translate }}</span>
+      </div>
+    </div>
+  </section>
+}
+
+<section class="mx-auto max-w-7xl px-4 py-12 md:px-8 md:py-16">
+  <div appScrollReveal class="mb-8 text-center sm:mb-10">
+    <h2 class="section-title mb-3">{{ 'HOME.FEATURED_TITLE' | translate }}</h2>
+    <p class="mx-auto max-w-2xl text-sm text-[var(--color-text-muted)] sm:text-base">{{ 'HOME.FEATURED_SUBTITLE' | translate }}</p>
+  </div>
+
+  <div appScrollReveal [delay]="0.1" class="featured-project mb-10 overflow-hidden rounded-2xl border border-[var(--color-border)] sm:mb-12 sm:rounded-3xl">
+    <div class="grid lg:grid-cols-2">
+      <div class="preview-panel relative flex min-h-[240px] items-center justify-center bg-gradient-to-br from-primary/30 to-secondary/20 p-4 sm:min-h-[320px] sm:p-8">
+        <div class="phone-mockup animate-float">
+          <div class="screen">
+            <img
+              [src]="realEstateProject.screenshots[2]?.url"
+              [alt]="realEstateProject.name"
+              loading="lazy"
+              onerror="this.src='assets/images/placeholder-screen.svg'"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-col justify-center p-5 sm:p-8 lg:p-12">
+        <span class="mb-3 inline-block w-fit rounded-full bg-secondary/10 px-3 py-1 text-xs font-bold text-secondary">
+          {{ 'PROJECTS.FEATURED' | translate }}
+        </span>
+        <h3 class="mb-3 text-xl font-bold sm:mb-4 sm:text-2xl md:text-3xl">{{ realEstateProject.name }}</h3>
+        <p class="mb-4 text-sm text-[var(--color-text-muted)] sm:mb-6 sm:text-base">{{ realEstateProject.description }}</p>
+        <div class="mb-4 flex flex-wrap gap-2 sm:mb-6">
+          @for (tech of realEstateProject.technologies.slice(0, 5); track tech) {
+            <span class="rounded-lg bg-primary/10 px-2 py-1 text-xs font-semibold text-primary sm:px-3">{{ tech }}</span>
+          }
+        </div>
+        <div class="flex flex-wrap gap-2 sm:gap-3">
+          <a [routerLink]="['/project', realEstateProject.id]" class="btn-primary text-sm">{{ 'HOME.VIEW_DETAILS' | translate }}</a>
+          <a routerLink="/ui-showcase" class="btn-secondary text-sm">{{ 'HOME.VIEW_UI' | translate }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+    @for (project of otherFeatured; track project.id; let i = $index) {
+      <div appScrollReveal [delay]="i * 0.08">
+        <app-project-card [project]="project" />
+      </div>
+    }
+  </div>
+
+  <div class="mt-8 text-center sm:mt-10">
+    <a routerLink="/projects" class="btn-secondary">{{ 'HOME.ALL_PROJECTS' | translate }}</a>
+  </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-4 py-12 md:px-8 md:py-16">
+  <div appScrollReveal class="cta-section rounded-2xl border border-[var(--color-border)] p-6 text-center sm:rounded-3xl sm:p-8 md:p-12">
+    <h2 class="section-title mb-3 sm:mb-4">{{ 'HOME.CTA_TITLE' | translate }}</h2>
+    <p class="mb-5 text-sm text-[var(--color-text-muted)] sm:mb-6 sm:text-base">{{ 'HOME.CTA_TEXT' | translate }}</p>
+    <div class="flex flex-wrap justify-center gap-3">
+      <a routerLink="/contact" class="btn-primary">{{ 'HOME.CTA_CONTACT' | translate }}</a>
+      <a [href]="whatsappLink" target="_blank" rel="noopener" class="btn-secondary">WhatsApp</a>
+    </div>
+  </div>
+</section>

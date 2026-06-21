@@ -1,0 +1,23 @@
+[dir='rtl'] {
+  .flip-rtl {
+    transform: scaleX(-1);
+  }
+
+  .text-start {
+    text-align: right;
+  }
+
+  .text-end {
+    text-align: left;
+  }
+}
+
+[dir='ltr'] {
+  .text-start {
+    text-align: left;
+  }
+
+  .text-end {
+    text-align: right;
+  }
+}

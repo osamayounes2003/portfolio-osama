@@ -1,0 +1,100 @@
+<section class="mx-auto max-w-7xl px-4 pb-20 pt-24 sm:pt-28 md:px-8">
+  <div appScrollReveal class="mb-8 text-center sm:mb-10">
+    <h1 class="section-title mb-3">{{ 'CONTACT.TITLE' | translate }}</h1>
+    <p class="text-sm text-[var(--color-text-muted)] sm:text-base">{{ 'CONTACT.SUBTITLE' | translate }}</p>
+  </div>
+
+  <div class="grid gap-8 lg:grid-cols-2 lg:gap-10">
+    <div appScrollReveal [delay]="0.1">
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="contact-form space-y-4 sm:space-y-5">
+        <div>
+          <label class="form-label">{{ 'CONTACT.NAME' | translate }}</label>
+          <input type="text" formControlName="name" class="form-input" />
+          @if (hasError('name', 'required')) {
+            <p class="form-error">{{ 'CONTACT.ERRORS.REQUIRED' | translate }}</p>
+          }
+        </div>
+
+        <div>
+          <label class="form-label">{{ 'CONTACT.EMAIL' | translate }}</label>
+          <input type="email" formControlName="email" class="form-input" />
+          @if (hasError('email', 'required') || hasError('email', 'email')) {
+            <p class="form-error">{{ 'CONTACT.ERRORS.EMAIL' | translate }}</p>
+          }
+        </div>
+
+        <div>
+          <label class="form-label">{{ 'CONTACT.SUBJECT' | translate }}</label>
+          <input type="text" formControlName="subject" class="form-input" />
+          @if (hasError('subject', 'required')) {
+            <p class="form-error">{{ 'CONTACT.ERRORS.REQUIRED' | translate }}</p>
+          }
+        </div>
+
+        <div>
+          <label class="form-label">{{ 'CONTACT.MESSAGE' | translate }}</label>
+          <textarea formControlName="message" rows="5" class="form-input"></textarea>
+          @if (hasError('message', 'required') || hasError('message', 'minlength')) {
+            <p class="form-error">{{ 'CONTACT.ERRORS.MESSAGE' | translate }}</p>
+          }
+        </div>
+
+        <button type="submit" class="btn-primary w-full" [disabled]="submitting()">
+          @if (submitting()) {
+            {{ 'CONTACT.SENDING' | translate }}
+          } @else {
+            {{ 'CONTACT.SEND' | translate }}
+          }
+        </button>
+
+        @if (submitted()) {
+          <p class="text-center text-sm font-semibold text-green-500">{{ 'CONTACT.SUCCESS' | translate }}</p>
+        }
+        @if (error()) {
+          <p class="text-center text-sm font-semibold text-secondary">{{ 'CONTACT.ERROR' | translate }}</p>
+        }
+      </form>
+    </div>
+
+    <div appScrollReveal [delay]="0.2" class="flex flex-col justify-center">
+      <h2 class="mb-4 text-lg font-bold sm:mb-6 sm:text-xl">{{ 'CONTACT.SOCIAL' | translate }}</h2>
+      <div class="space-y-3 sm:space-y-4">
+        <a [href]="social.whatsapp" target="_blank" rel="noopener" class="social-card social-whatsapp">
+          <span class="text-2xl">💬</span>
+          <div class="min-w-0">
+            <p class="font-semibold">{{ 'CONTACT.WHATSAPP' | translate }}</p>
+            <p class="truncate text-sm text-[var(--color-text-muted)]">+963 991 090 852</p>
+          </div>
+        </a>
+        <a [href]="'tel:' + social.phone" class="social-card">
+          <span class="text-2xl">📞</span>
+          <div class="min-w-0">
+            <p class="font-semibold">{{ 'CONTACT.PHONE' | translate }}</p>
+            <p class="text-sm text-[var(--color-text-muted)]">+963 991 090 852</p>
+          </div>
+        </a>
+        <a [href]="'mailto:' + social.email" class="social-card">
+          <span class="text-2xl">✉️</span>
+          <div class="min-w-0">
+            <p class="font-semibold">Email</p>
+            <p class="break-all text-sm text-[var(--color-text-muted)]">{{ social.email }}</p>
+          </div>
+        </a>
+        <a [href]="social.github" target="_blank" rel="noopener" class="social-card">
+          <span class="text-2xl">🐙</span>
+          <div class="min-w-0">
+            <p class="font-semibold">GitHub</p>
+            <p class="truncate text-sm text-[var(--color-text-muted)]">&#64;osamayounes2003</p>
+          </div>
+        </a>
+        <a [href]="social.linkedin" target="_blank" rel="noopener" class="social-card">
+          <span class="text-2xl">💼</span>
+          <div class="min-w-0">
+            <p class="font-semibold">LinkedIn</p>
+            <p class="truncate text-sm text-[var(--color-text-muted)]">osama-alyounes</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

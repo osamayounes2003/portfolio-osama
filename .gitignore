@@ -6,6 +6,15 @@
 /out-tsc
 /bazel-out
 
+# GitHub Pages local deploy cache
+.angular-cli-ghpages/
+
+# Environment secrets (never commit tokens)
+src/environments/environment.local.ts
+.env
+.env.*
+!.env.example
+
 # Node
 /node_modules
 npm-debug.log

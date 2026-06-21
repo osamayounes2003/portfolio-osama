@@ -1,0 +1,58 @@
+<a
+  [routerLink]="['/project', project().id]"
+  class="project-card group block overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-glass)] transition-all hover:-translate-y-1 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/10"
+>
+  <div
+    class="relative overflow-hidden bg-gradient-to-br from-primary/20 to-secondary/20"
+    [class.aspect-[9/16]]="project().displayType !== 'web'"
+    [class.aspect-video]="project().displayType === 'web'"
+  >
+    @if (project().screenshots.length) {
+      <img
+        [src]="project().screenshots[0].url"
+        [alt]="project().screenshots[0].alt"
+        class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+        loading="lazy"
+        onerror="this.style.display='none'"
+      />
+    }
+    @if (project().featured) {
+      <span class="absolute start-3 top-3 rounded-full bg-secondary px-3 py-1 text-xs font-bold text-white">
+        {{ 'PROJECTS.FEATURED' | translate }}
+      </span>
+    }
+  </div>
+
+  <div class="p-4 sm:p-5">
+    <div class="mb-2 flex items-start justify-between gap-2">
+      <h3 class="text-base font-bold group-hover:text-primary sm:text-lg">{{ project().name }}</h3>
+      <span class="shrink-0 rounded-lg bg-primary/10 px-2 py-1 text-xs font-semibold text-primary">
+        {{ project().language }}
+      </span>
+    </div>
+
+    <p class="mb-4 line-clamp-2 text-sm text-[var(--color-text-muted)]">
+      {{ project().description }}
+    </p>
+
+    <div class="flex flex-wrap gap-2">
+      @for (tech of project().technologies.slice(0, 3); track tech) {
+        <span class="rounded-md bg-[var(--color-bg)] px-2 py-0.5 text-xs text-[var(--color-text-muted)]">
+          {{ tech }}
+        </span>
+      }
+    </div>
+
+    <div class="mt-4 flex flex-wrap items-center gap-3 text-xs text-[var(--color-text-muted)]">
+      @if (project().stars != null && project().stars! > 0) {
+        <span>⭐ {{ project().stars }}</span>
+      }
+      @if (project().forks != null && project().forks! > 0) {
+        <span>🔀 {{ project().forks }}</span>
+      }
+      @if (project().updatedAt) {
+        <span>{{ project().updatedAt | date: 'mediumDate' }}</span>
+      }
+    </div>
+  </div>
+</a>
